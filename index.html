@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="author" content="Anthony Vela">
+    <title>Clue Notes</title>
+    <link rel="icon" type="image/x-icon" href="/clue-favicon.ico">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bd0f2c",
+                        "gold": "#d4af37",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#1a0a0c",
+                        "card-dark": "#2a1418",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass {
+            background: #111111;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .status-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="font-display min-h-screen text-slate-100 bg-[#0b0b0b]">
+    <div
+        class="relative max-w-[430px] mx-auto min-h-screen shadow-2xl overflow-hidden flex flex-col border-x border-slate-200">
+        <header class="sticky top-0 z-50 glass px-5 pt-12 pb-4">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex flex-col">
+                    <h1 class="text-xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">search_check</span>
+                        Clue Notes
+                    </h1>
+                    <span class="text-xs font-medium text-primary uppercase tracking-widest">Strategic Assistant</span>
+                </div>
+                <div id="turnContainer"
+                    class="bg-primary/20 border border-primary/40 px-3 py-1.5 rounded-full flex items-center gap-2 cursor-pointer select-none">
+
+                    <span class="material-symbols-outlined text-[18px] text-gold">schedule</span>
+
+                    <span class="text-sm font-bold text-gold">
+                        Turno <span id="turnNumber">1</span>
+                    </span>
+
+                </div>
+            </div>
+            <div id="themeSelector" class="flex items-center gap-3 overflow-x-auto no-scrollbar py-1">
+
+                <div class="color-option size-8 rounded-full bg-[#bd0f2c] opacity-70 shrink-0" data-color="#bd0f2c">
+                </div>
+
+                <div class="color-option size-8 rounded-full bg-blue-600 opacity-70 shrink-0" data-color="#2563eb">
+                </div>
+
+                <div class="color-option size-8 rounded-full bg-yellow-500 opacity-70 shrink-0" data-color="#eab308">
+                </div>
+
+                <div class="color-option size-8 rounded-full bg-purple-600 opacity-70 shrink-0" data-color="#9333ea">
+                </div>
+
+                <div class="color-option size-8 rounded-full bg-green-600 opacity-70 shrink-0" data-color="#16a34a">
+                </div>
+
+                <div class="color-option size-8 rounded-full bg-slate-200 opacity-70 shrink-0" data-color="#64748b">
+                </div>
+
+            </div>
+        </header>
+        <main class="flex-1 overflow-y-auto px-4 py-6 space-y-8 pb-32">
+            <section>
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h2 class="text-lg font-bold flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined text-[35px]">person_search</span>
+                        ¿Quién?
+                    </h2>
+                    <div class="flex justify-between">
+
+                        <div class="flex flex-col items-center w-8 mr-1">
+                            <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                                Yo
+                            </span>
+                        </div>
+
+                        <div class="flex flex-col items-center w-8 mr-1">
+                            <span class="text-[11px] font-bold text-slate-400 uppercase">P2</span>
+                            <input maxlength="3" data-player="p2" class="player-input w-full h-5 bg-transparent border-b border-white/10 
+                   text-[11px] text-center text-slate-300 
+                   focus:outline-none focus:border-primary 
+                   transition px-0" style="text-transform: uppercase;">
+                        </div>
+
+                        <div class="flex flex-col items-center w-8 mr-1">
+                            <span class="text-[11px] font-bold text-slate-400 uppercase">P3</span>
+                            <input maxlength="3" data-player="p3" class="player-input w-full h-5 bg-transparent border-b border-white/10 
+                   text-[11px] text-center text-slate-300 
+                   focus:outline-none focus:border-primary 
+                   transition px-0" style="text-transform: uppercase;">
+                        </div>
+
+                        <div class="flex flex-col items-center w-8 mr-1">
+                            <span class="text-[11px] font-bold text-slate-400 uppercase">P4</span>
+                            <input maxlength="3" data-player="p4" class="player-input w-full h-5 bg-transparent border-b border-white/10 
+                   text-[11px] text-center text-slate-300 
+                   focus:outline-none focus:border-primary 
+                   transition px-0" style="text-transform: uppercase;">
+                        </div>
+
+                        <div class="flex flex-col items-center w-8 mr-1">
+                            <span class="text-[11px] font-bold text-slate-400 uppercase">P5</span>
+                            <input maxlength="3" data-player="p5" class="player-input w-full h-5 bg-transparent border-b border-white/10 
+                   text-[11px] text-center text-slate-300 
+                   focus:outline-none focus:border-primary 
+                   transition px-0" style="text-transform: uppercase;">
+                        </div>
+
+                        <div class="flex flex-col items-center w-8 mr-1">
+                            <span class="text-[11px] font-bold text-slate-400 uppercase">P6</span>
+                            <input maxlength="3" data-player="p6" class="player-input w-full h-5 bg-transparent border-b border-white/10 
+                   text-[11px] text-center text-slate-300 
+                   focus:outline-none focus:border-primary 
+                   transition px-0" style="text-transform: uppercase;">
+                        </div>
+
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <!-- Suspect Rows -->
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Verduzco</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border-2 border-primary bg-primary/10"><span
+                                    class="material-symbols-outlined text-[16px] text-primary">close</span></div>
+                            <div class="status-dot border-2 border-yellow-500 bg-yellow-500/10"><span
+                                    class="material-symbols-outlined text-[16px] text-yellow-500">help</span></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Mostaza</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border-2 border-green-500 bg-green-500/10"><span
+                                    class="material-symbols-outlined text-[16px] text-green-500">check</span></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Marlene</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border-2 border-gold bg-gold/10"><span
+                                    class="material-symbols-outlined text-[16px] text-gold">lock</span></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Moradillo</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Escarlata</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Blanca</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="weapons">
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h2 class="text-lg font-bold flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined text-[33px]">swords</span>
+                        ¿Con qué?
+                    </h2>
+                </div>
+                <div class="space-y-1">
+                    <!-- Weapon Rows -->
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Candelabro</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border-2 border-blue-500 bg-blue-500/10"><span
+                                    class="material-symbols-outlined text-[16px] text-blue-500">search</span></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Daga</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Tuvo de plomo</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Revólver</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Soga</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Llave inglesa</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="rooms">
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <h2 class="text-lg font-bold flex items-center gap-2 text-primary">
+                        <span class="material-symbols-outlined text-[35px]">wifi_home</span>
+                        ¿Donde?
+                    </h2>
+                </div>
+                <div class="space-y-1">
+                    <!-- Room Rows -->
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Salón de baile</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Sala de billar</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Terraza</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Comedor</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Pasillo</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Cocina</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Biblioteca</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium">Sala</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-between p-3 rounded-lg bg-[#161616] shadow-md shadow-black/50 border border-white/5">
+                        <span class="text-sm font-medium text-wrap">Estudio</span>
+                        <div class="flex gap-2">
+                            <div class="status-dot border border-white/10 bg-white/5"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                            <div class="status-dot border border-slate-700 bg-slate-800/50"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Floating Action Button -->
+        <!-- <button
+            class="fixed bottom-24 right-6 size-14 bg-primary text-white rounded-full shadow-lg shadow-primary/40 flex items-center justify-center hover:scale-105 transition-transform">
+            <span class="material-symbols-outlined text-[28px]">refresh</span>
+        </button> -->
+
+        <!-- Navigation -->
+        <nav
+            class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto bg-[#111111] border-t border-white/5 pb-8 pt-3 px-6">
+            <div class="flex justify-between items-center">
+                <a class="flex flex-col items-center gap-1 text-primary" href="#">
+                    <span class="material-symbols-outlined text-[33px]">
+                        person_search
+                    </span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">¿Quién?</span>
+                </a>
+                <a class="flex flex-col items-center gap-1 text-primary" href="#weapons">
+                    <span class="material-symbols-outlined text-[32px]">swords</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">¿Con qué?</span>
+                </a>
+                <a class="flex flex-col items-center gap-1 text-primary" href="#rooms">
+                    <span class="material-symbols-outlined text-[33px]">wifi_home</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">¿Donde?</span>
+                </a>
+                <button id="resetBoard" class="flex flex-col items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined text-[35px]">restart_alt</span>
+                    <span class="text-[10px] font-bold uppercase tracking-widest">Nueva</span>
+                </button>
+            </div>
+        </nav>
+        <!-- Legend Overlay (Optional info bar) -->
+        <div class="fixed bottom-[90px] left-0 right-0 max-w-[430px] mx-auto px-4 pointer-events-none">
+            <div
+                class="bg-[#161616]/90 border border-white/5 backdrop-blur-sm border border-primary/20 rounded-lg py-2 px-3 flex justify-between items-center opacity-80 scale-90">
+                <div class="flex items-center gap-2">
+                    <div class="size-3 rounded-full border border-green-500 bg-green-500/20"></div><span
+                        class="text-[8px] font-bold">CONFIRMADO</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="size-3 rounded-full border border-[#bd0f2c] bg-[#bd0f2c]/20"></div><span
+                        class="text-[8px] font-bold">DESCARTADO</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="size-3 rounded-full border border-yellow-500 bg-yellow-500/20"></div><span
+                        class="text-[8px] font-bold">DUDA</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="size-3 rounded-full border border-blue-500 bg-blue-500/20"></div><span
+                        class="text-[8px] font-bold">INFO</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="size-3 rounded-full border border-gold bg-gold/20"></div><span
+                        class="text-[8px] font-bold">MÍO</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Reset Modal -->
+    <div id="resetModal"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center hidden z-[100]">
+        <div class="glass rounded-xl p-6 w-[320px] text-center border border-primary/30">
+
+            <span class="material-symbols-outlined text-primary text-[42px] mb-3">
+                warning
+            </span>
+
+            <h3 class="text-lg font-bold mb-2">Nueva partida</h3>
+            <p class="text-sm text-slate-300 mb-6">
+                Se borrarán todas las notas guardadas.
+            </p>
+
+            <div class="flex justify-center gap-4">
+                <button id="cancelReset"
+                    class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm font-semibold transition">
+                    Cancelar
+                </button>
+
+                <button id="confirmReset"
+                    class="px-4 py-2 rounded-lg bg-primary hover:bg-primary/80 text-white text-sm font-semibold transition shadow-lg shadow-primary/30">
+                    Confirmar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="clue.js"></script>
+</body>
+
+</html>
